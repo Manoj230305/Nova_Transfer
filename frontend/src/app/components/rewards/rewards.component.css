@@ -1,0 +1,296 @@
+.rewards-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.rewards-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1.8fr;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 992px) {
+  .rewards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Balance Hero Card */
+.reward-balance-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.12) 0%, rgba(217, 119, 6, 0.03) 100%);
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 220px;
+}
+
+.reward-balance-card .card-glass-glow {
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.3) 0%, rgba(245, 158, 11, 0) 70%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.reward-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.trophy-badge {
+  background: rgba(245, 158, 11, 0.15);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  padding: 10px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 15px rgba(245, 158, 11, 0.2);
+}
+
+.gold-trophy-icon {
+  width: 28px;
+  height: 28px;
+  stroke: #fbbf24;
+}
+
+.program-status {
+  font-family: var(--font-headings);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #fbbf24;
+  background-color: rgba(245, 158, 11, 0.1);
+  padding: 4px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(245, 158, 11, 0.2);
+}
+
+.reward-card-body {
+  margin-top: auto;
+}
+
+.points-label {
+  font-family: var(--font-headings);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.points-value {
+  font-family: var(--font-headings);
+  font-size: 48px;
+  font-weight: 800;
+  color: #fbbf24;
+  line-height: 1.1;
+  text-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.points-unit {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Rules Card */
+.reward-rules-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.rules-title {
+  font-size: 18px;
+  margin-bottom: 16px;
+  position: relative;
+  display: inline-block;
+}
+
+.rules-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rules-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.rule-icon-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.rule-icon-wrapper.success {
+  background-color: var(--success-bg);
+  color: var(--success);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.rule-text {
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.rule-text strong {
+  color: var(--text-primary);
+}
+
+/* History Section */
+.history-section {
+  margin-top: 12px;
+}
+
+.points-earned-badge {
+  background-color: rgba(245, 158, 11, 0.1);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 13px;
+  display: inline-block;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.05);
+}
+
+.tx-amount {
+  font-weight: 500;
+}
+
+/* Common Layout overrides */
+.dashboard-header {
+  margin-bottom: 8px;
+}
+
+.page-title {
+  font-size: 28px;
+  margin-bottom: 6px;
+}
+
+.page-subtitle {
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+.section-title {
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+
+/* Table Card & Layout */
+.table-card {
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+}
+
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.transactions-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+}
+
+.transactions-table th {
+  background-color: rgba(255, 255, 255, 0.02);
+  color: var(--text-secondary);
+  font-family: var(--font-headings);
+  font-weight: 600;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.transactions-table td {
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-primary);
+  vertical-align: middle;
+}
+
+.table-row-hover {
+  transition: var(--transition-smooth);
+}
+
+.table-row-hover:hover {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+
+.tx-date {
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.tx-ref {
+  font-family: monospace;
+}
+
+.tx-ref code {
+  background-color: var(--bg-tertiary);
+  color: var(--primary);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  border: 1px solid var(--border-color);
+}
+
+.text-right {
+  text-align: right;
+}
+
+.empty-table {
+  padding: 60px 40px;
+}
+
+.empty-table-icon {
+  width: 48px;
+  height: 48px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.empty-table h4 {
+  margin-bottom: 4px;
+}
+
+.empty-table p {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .transactions-table th, 
+  .transactions-table td {
+    padding: 12px 16px;
+  }
+}

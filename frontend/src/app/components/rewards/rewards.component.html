@@ -1,0 +1,125 @@
+<div class="rewards-container animate-fade">
+  <div class="dashboard-header">
+    <div>
+      <h1 class="page-title">Nova Rewards</h1>
+      <p class="page-subtitle">Earn reward points on your money transfers and track your points history.</p>
+    </div>
+  </div>
+
+  <!-- Errors Alert -->
+  <div *ngIf="errorMessage" class="alert alert-danger animate-fade">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="alert-icon">
+      <circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>
+    </svg>
+    <span>{{ errorMessage }}</span>
+    <button (click)="fetchRewards()" class="btn btn-secondary btn-sm" style="margin-left: auto;">Retry</button>
+  </div>
+
+  <!-- Loading Skeletons -->
+  <div *ngIf="loading" class="rewards-grid">
+    <div class="card skeleton-card">
+      <div class="skeleton card-chip-sk"></div>
+      <div class="skeleton card-num-sk"></div>
+      <div class="skeleton card-bal-sk"></div>
+    </div>
+    <div class="card skeleton-card">
+      <div class="skeleton card-chip-sk"></div>
+      <div class="skeleton card-num-sk"></div>
+      <div class="skeleton card-bal-sk"></div>
+    </div>
+  </div>
+
+  <!-- Main Display -->
+  <div *ngIf="!loading && !errorMessage && rewardSummary">
+    <div class="rewards-grid">
+      <!-- Balance Card -->
+      <div class="card reward-balance-card">
+        <div class="card-glass-glow"></div>
+        <div class="reward-card-header">
+          <div class="trophy-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="gold-trophy-icon">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+              <path d="M4 22h16"/>
+              <path d="M10 14.66V17c0 .55-.45 1-1 1H4v2h16v-2h-5c-.55 0-1-.45-1-1v-2.34"/>
+              <path d="M12 2a6 6 0 0 1 6 6v5a6 6 0 0 1-6 6 6 6 0 0 1-6-6V8a6 6 0 0 1 6-6Z"/>
+            </svg>
+          </div>
+          <span class="program-status">Active Member</span>
+        </div>
+        <div class="reward-card-body">
+          <div class="points-label">Total Reward Balance</div>
+          <div class="points-value">
+            {{ rewardSummary.totalPoints }}
+            <span class="points-unit">pts</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rules / Guide Card -->
+      <div class="card reward-rules-card">
+        <h3 class="rules-title">How to Earn Points</h3>
+        <ul class="rules-list">
+          <li>
+            <span class="rule-icon-wrapper success">✓</span>
+            <span class="rule-text"><strong>1 reward point per Rs. 100</strong> transferred. Points are rounded down (e.g., Rs. 250 -> 2 pts).</span>
+          </li>
+          <li>
+            <span class="rule-icon-wrapper success">✓</span>
+            <span class="rule-text">Minimum transfer amount of <strong>Rs. 100</strong> per transaction.</span>
+          </li>
+          <li>
+            <span class="rule-icon-wrapper success">✓</span>
+            <span class="rule-text">Transfers must be to a <strong>different user</strong> (not self transfer).</span>
+          </li>
+          <li>
+            <span class="rule-icon-wrapper success">✓</span>
+            <span class="rule-text">Transaction status must be <strong>successful</strong>.</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Reward History -->
+    <div class="history-section">
+      <h3 class="section-title">Points History</h3>
+      <div class="card table-card">
+        <div *ngIf="rewardSummary.rewardHistory.length === 0" class="empty-table text-center">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="empty-table-icon">
+            <circle cx="12" cy="12" r="10"/><line x1="8" x2="16" y1="12" y2="12"/>
+          </svg>
+          <h4>No Rewards Earned Yet</h4>
+          <p>Complete eligible transfers to start earning points!</p>
+          <a routerLink="/transfer" class="btn btn-primary btn-sm" style="margin-top: 15px;">Send Money</a>
+        </div>
+
+        <div *ngIf="rewardSummary.rewardHistory.length > 0" class="table-wrapper">
+          <table class="transactions-table">
+            <thead>
+              <tr>
+                <th>Date & Time</th>
+                <th>Reference</th>
+                <th>To Account</th>
+                <th>Transfer Amount</th>
+                <th class="text-right">Points Earned</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let tx of rewardSummary.rewardHistory" class="table-row-hover">
+                <td class="tx-date">{{ tx.timestamp | date:'medium' }}</td>
+                <td class="tx-ref"><code>{{ tx.reference }}</code></td>
+                <td>Account ID {{ tx.destinationAccountId }}</td>
+                <td class="tx-amount">{{ tx.amount | currency:'INR':'symbol-narrow':'1.2-2' }}</td>
+                <td class="text-right">
+                  <span class="points-earned-badge">
+                    +{{ tx.rewardPoints }} pts
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

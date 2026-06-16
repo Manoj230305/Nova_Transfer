@@ -1,0 +1,88 @@
+<div class="dashboard-header">
+  <div>
+    <h1 class="page-title">Digital Accounts</h1>
+    <p class="page-subtitle">Manage your funds, view balances, and track transfer history.</p>
+  </div>
+  <a routerLink="/transfer" class="btn btn-primary">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 16px; height: 16px;">
+      <path d="M5 12h14"/><path d="M12 5v14"/>
+    </svg>
+    Send Money
+  </a>
+</div>
+
+<!-- Errors Alert -->
+<div *ngIf="errorMessage" class="alert alert-danger animate-fade">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="alert-icon">
+    <circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/>
+  </svg>
+  <span>{{ errorMessage }}</span>
+  <button (click)="fetchAccounts()" class="btn btn-secondary btn-sm" style="margin-left: auto;">Retry</button>
+</div>
+
+<!-- Loading Skeletons -->
+<div *ngIf="loading" class="accounts-grid">
+  <div class="card skeleton-card" *ngFor="let item of [1, 2]">
+    <div class="skeleton card-chip-sk"></div>
+    <div class="skeleton card-num-sk"></div>
+    <div class="skeleton card-bal-sk"></div>
+    <div class="skeleton card-btn-sk"></div>
+  </div>
+</div>
+
+<!-- Main Accounts Display -->
+<div *ngIf="!loading && !errorMessage" class="accounts-container">
+  <div *ngIf="accounts.length === 0" class="card empty-card text-center">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="empty-icon">
+      <rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/>
+    </svg>
+    <h3>No Accounts Found</h3>
+    <p>We couldn't find any digital wallets under your profile. Please contact administrator.</p>
+  </div>
+
+  <div *ngIf="accounts.length > 0" class="accounts-grid">
+    <div class="card account-card animate-card" *ngFor="let account of accounts; let i = index" [ngClass]="'card-grad-' + (i % 2)">
+      <!-- Visual Card Overlay elements -->
+      <div class="card-glass-glow"></div>
+      <div class="card-header-visual">
+        <div class="card-chip">
+          <svg viewBox="0 0 24 24" class="chip-svg">
+            <rect x="2" y="4" width="20" height="16" rx="3" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+            <line x1="8" y1="4" x2="8" y2="20" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+            <line x1="16" y1="4" x2="16" y2="20" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+            <line x1="2" y1="12" x2="22" y2="12" stroke="rgba(255,255,255,0.4)" stroke-width="1"/>
+          </svg>
+        </div>
+        <span class="status-badge" [ngClass]="account.status.toLowerCase()">
+          {{ account.status }}
+        </span>
+      </div>
+
+      <div class="card-body-visual">
+        <div class="account-num-label">Account Number</div>
+        <div class="account-num-val">{{ account.accountNumber }}</div>
+        
+        <div class="balance-label">Available Balance</div>
+        <div class="balance-val">
+          <span class="currency-symbol">{{ account.currency === 'USD' ? '$' : account.currency }}</span>
+          {{ account.balance | number:'1.2-2' }}
+        </div>
+      </div>
+
+      <div class="card-actions-visual">
+        <a [routerLink]="['/accounts', account.accountId]" class="btn btn-secondary card-action-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="action-icon">
+            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
+          </svg>
+          History
+        </a>
+        <a [routerLink]="['/transfer']" [queryParams]="{ source: account.accountId }" class="btn btn-primary card-action-btn-primary">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="action-icon">
+            <path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>
+          </svg>
+          Send
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

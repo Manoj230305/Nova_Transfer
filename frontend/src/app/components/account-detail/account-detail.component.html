@@ -1,0 +1,126 @@
+<div class="detail-container">
+  <div class="back-nav">
+    <a routerLink="/accounts" class="btn btn-secondary btn-sm back-link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="action-icon">
+        <path d="m15 18-6-6 6-6"/>
+      </svg>
+      Back to Accounts
+    </a>
+  </div>
+
+  <!-- Account Details Card -->
+  <div *ngIf="loadingAccount" class="card account-detail-card skeleton-card">
+    <div class="skeleton detail-sk-title"></div>
+    <div class="skeleton detail-sk-subtitle"></div>
+  </div>
+
+  <div *ngIf="!loadingAccount && account" class="card account-detail-card animate-fade">
+    <div class="detail-header">
+      <div>
+        <span class="detail-number-label">Account Number</span>
+        <h2 class="detail-number-val">{{ account.accountNumber }}</h2>
+      </div>
+      <span class="status-badge" [ngClass]="account.status.toLowerCase()">
+        {{ account.status }}
+      </span>
+    </div>
+    
+    <div class="detail-balance-block">
+      <span class="detail-balance-label">Total Balance</span>
+      <h1 class="detail-balance-val">
+        <span class="currency-symbol">{{ account.currency === 'USD' ? '$' : account.currency }}</span>
+        {{ account.balance | number:'1.2-2' }}
+      </h1>
+      <span class="detail-currency-tag">{{ account.currency }}</span>
+    </div>
+  </div>
+
+  <!-- Transactions Section -->
+  <div class="transactions-header">
+    <h3 class="section-title">Transaction History</h3>
+    <a routerLink="/transfer" [queryParams]="{ source: accountId }" class="btn btn-primary btn-sm" *ngIf="account && account.status === 'ACTIVE'">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="action-icon">
+        <path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>
+      </svg>
+      Send Money from Card
+    </a>
+  </div>
+
+  <div class="card table-card">
+    <!-- Loading skeleton for table -->
+    <div *ngIf="loadingTransactions" class="table-skeleton">
+      <div class="skeleton table-row-sk" *ngFor="let row of [1, 2, 3]"></div>
+    </div>
+
+    <!-- Main table -->
+    <div *ngIf="!loadingTransactions && transactionsPage" class="table-wrapper">
+      <div *ngIf="transactionsPage.content.length === 0" class="empty-table text-center">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="empty-table-icon">
+          <circle cx="12" cy="12" r="10"/><path d="M16 16s-1.5-2-4-2-4 2-4 2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/>
+        </svg>
+        <h4>No Transactions Found</h4>
+        <p>No fund activities are registered on this account.</p>
+      </div>
+
+      <table *ngIf="transactionsPage.content.length > 0" class="transactions-table">
+        <thead>
+          <tr>
+            <th>Date & Time</th>
+            <th>Reference</th>
+            <th>Description</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th class="text-right">Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let tx of transactionsPage.content" class="table-row-hover">
+            <td class="tx-date">{{ tx.timestamp | date:'medium' }}</td>
+            <td class="tx-ref"><code>{{ tx.reference }}</code></td>
+            <td class="tx-desc">
+              {{ tx.sourceAccountId === accountId ? 'Transfer to Account ID ' + tx.destinationAccountId : 'Transfer from Account ID ' + tx.sourceAccountId }}
+            </td>
+            <td>
+              <!-- Check if the current account is source or destination to assign debit/credit -->
+              <!-- The backend returns type like CREDIT, DEBIT, TRANSFER. Let's make it intuitive. -->
+              <span class="type-tag" [ngClass]="tx.type.toLowerCase()">
+                {{ tx.type }}
+              </span>
+            </td>
+            <td>
+              <span class="status-dot-wrapper">
+                <span class="status-dot" [ngClass]="tx.status.toLowerCase()"></span>
+                <span class="status-text">{{ tx.status }}</span>
+              </span>
+            </td>
+            <td class="text-right font-semibold" [ngClass]="tx.type === 'DEBIT' || (tx.type === 'TRANSFER' && tx.sourceAccountId === accountId) ? 'amt-debit' : 'amt-credit'">
+              {{ tx.type === 'DEBIT' || (tx.type === 'TRANSFER' && tx.sourceAccountId === accountId) ? '-' : '+' }}
+              {{ tx.amount | currency: (tx.currency === 'USD' ? 'USD' : 'USD'):'symbol':'1.2-2' }}
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <!-- Table Pagination Footer -->
+      <div *ngIf="transactionsPage.content.length > 0 && transactionsPage.totalPages > 1" class="pagination-footer">
+        <span class="page-info">
+          Page <strong>{{ currentPage + 1 }}</strong> of <strong>{{ transactionsPage.totalPages }}</strong> ({{ transactionsPage.totalElements }} items)
+        </span>
+        <div class="pagination-controls">
+          <button (click)="goToPage(currentPage - 1)" [disabled]="transactionsPage.first" class="btn btn-secondary btn-sm flex-center">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arrow-icon">
+              <path d="m15 18-6-6 6-6"/>
+            </svg>
+            Prev
+          </button>
+          <button (click)="goToPage(currentPage + 1)" [disabled]="transactionsPage.last" class="btn btn-secondary btn-sm flex-center">
+            Next
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="arrow-icon">
+              <path d="m9 18 6-6-6-6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
