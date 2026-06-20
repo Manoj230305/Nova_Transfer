@@ -89,24 +89,25 @@ CREATE TABLE IF NOT EXISTS audit_logs (
 -- Password: alice123 (BCrypt hash with 12 rounds)
 -- Password: bob123
 -- Password: admin123
-INSERT INTO users (username, email, password_hash, role, status) VALUES
-('alice', 'alice@example.com', '$2a$12$RZxwLpKJgBjNfVJL..MaCODiLCT.KKKbh7lj4L4c0Rv7UrNFp5Nfa', 'USER', 'ACTIVE'),
-('bob', 'bob@example.com', '$2a$12$qsXmVBKXB3.A7.Lk9C8uuuG5Z0h6F3.a7kCq0X3PwVqJqB5KfXb6m', 'USER', 'ACTIVE'),
-('admin', 'admin@example.com', '$2a$12$rQvw.6CqwVFYsA3eZU1aLuG0vv3KVrn.9dXnEQLvzXHYD6j7sKQJe', 'ADMIN', 'ACTIVE');
+INSERT INTO users (username, email, password_hash, role, status, created_at, updated_at) VALUES
+('alice', 'alice@example.com', '$2b$12$t84Ve/2IL3ZL3VXBznVsS.VKOxCLyH3HGEM7tebxcjd9tbE8WzSUq', 'USER', 'ACTIVE', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('bob', 'bob@example.com', '$2b$12$bGYF.pRGlaFe5Zr2qSbKrOeY3R5hjTrs6WkrJoEmlnoG24mBlQVcS', 'USER', 'ACTIVE', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('admin', 'admin@example.com', '$2b$12$3wJ9sn6mcqnBF1dp5iRcC.fi1Jt0Lo250kDsQ.bxBCuXGIxFjsJ2G', 'ADMIN', 'ACTIVE', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- Insert test accounts with balances
-INSERT INTO accounts (account_number, user_id, balance, currency, status) VALUES
-('ACC-0001-ALICE-001', 1, 10000.0000, 'USD', 'ACTIVE'),
-('ACC-0002-ALICE-002', 1, 5000.0000, 'USD', 'ACTIVE'),
-('ACC-0003-BOB-001', 2, 8000.0000, 'USD', 'ACTIVE'),
-('ACC-0004-BOB-002', 2, 3000.0000, 'USD', 'ACTIVE');
+INSERT INTO accounts (account_number, user_id, balance, currency, status, created_at, updated_at) VALUES
+('ACC-0001-ALICE-001', 1, 10000.0000, 'USD', 'ACTIVE', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('ACC-0002-ALICE-002', 1, 5000.0000, 'USD', 'ACTIVE', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('ACC-0003-BOB-001', 2, 8000.0000, 'USD', 'ACTIVE', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('ACC-0004-BOB-002', 2, 3000.0000, 'USD', 'ACTIVE', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- Insert audit logs for seed data
-INSERT INTO audit_logs (entity_name, entity_id, action, performed_by, details) VALUES
-('USER', 1, 'USER_CREATED', 'system', 'Seed user Alice created'),
-('USER', 2, 'USER_CREATED', 'system', 'Seed user Bob created'),
-('USER', 3, 'USER_CREATED', 'system', 'Seed user Admin created'),
-('ACCOUNT', 1, 'ACCOUNT_CREATED', 'system', 'Seed account ACC-0001-ALICE-001 created'),
-('ACCOUNT', 2, 'ACCOUNT_CREATED', 'system', 'Seed account ACC-0002-ALICE-002 created'),
-('ACCOUNT', 3, 'ACCOUNT_CREATED', 'system', 'Seed account ACC-0003-BOB-001 created'),
-('ACCOUNT', 4, 'ACCOUNT_CREATED', 'system', 'Seed account ACC-0004-BOB-002 created');
+INSERT INTO audit_logs (entity_name, entity_id, action, performed_by, details, created_at) VALUES
+('USER', 1, 'USER_CREATED', 'system', 'Seed user Alice created', CURRENT_TIMESTAMP),
+('USER', 2, 'USER_CREATED', 'system', 'Seed user Bob created', CURRENT_TIMESTAMP),
+('USER', 3, 'USER_CREATED', 'system', 'Seed user Admin created', CURRENT_TIMESTAMP),
+('ACCOUNT', 1, 'ACCOUNT_CREATED', 'system', 'Seed account ACC-0001-ALICE-001 created', CURRENT_TIMESTAMP),
+('ACCOUNT', 2, 'ACCOUNT_CREATED', 'system', 'Seed account ACC-0002-ALICE-002 created', CURRENT_TIMESTAMP),
+('ACCOUNT', 3, 'ACCOUNT_CREATED', 'system', 'Seed account ACC-0003-BOB-001 created', CURRENT_TIMESTAMP),
+('ACCOUNT', 4, 'ACCOUNT_CREATED', 'system', 'Seed account ACC-0004-BOB-002 created', CURRENT_TIMESTAMP);
+
